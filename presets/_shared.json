@@ -33,6 +33,23 @@
 					"model": ["kimi-for-coding/k3.1-pro"],
 					"variant": "high"
 				}
+			},
+			"trio": {
+				"openai": {
+					"model": ["openai/gpt-6-sol"],
+					"variant": "high"
+				},
+				"opencode": {
+					"model": [
+						"opencode/iceman-free",
+						"opencode/big-pickle",
+						"opencode/beam-free"
+					]
+				},
+				"kimi": {
+					"model": ["kimi-for-coding/k3.1-pro"],
+					"variant": "high"
+				}
 			}
 		}
 	},

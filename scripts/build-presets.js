@@ -35,7 +35,7 @@ const OCX_HOME = join(process.env.XDG_CONFIG_HOME || join(homedir(), ".config"),
 const SCHEMA = "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json";
 
 // Fixed merge order for deterministic output.
-const PRESET_ORDER = ["claude-work", "trinity", "trio"];
+const PRESET_ORDER = ["claude-work", "trinity", "okapi"];
 
 function readJson(path) {
 	return JSON.parse(readFileSync(path, "utf8"));

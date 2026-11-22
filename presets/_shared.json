@@ -34,7 +34,7 @@
 					"variant": "high"
 				}
 			},
-			"trio": {
+			"okapi": {
 				"openai": {
 					"model": ["openai/gpt-6-sol"],
 					"variant": "high"

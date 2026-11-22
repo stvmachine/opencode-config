@@ -21,7 +21,7 @@ mechanism where a `bin` wrapper script set `OH_MY_OPENCODE_SLIM_PRESET`.
 | ------------- | ------------ |
 | `claude-work` | `claude-work` |
 | `trinity`     | `trinity`     |
-| `trio`        | `trio`        |
+| `okapi`       | `okapi`       |
 
 ## build-presets.js
 

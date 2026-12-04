@@ -1,13 +1,15 @@
 {
 	"$schema": "https://opencode.ai/config.json",
 	"plugins": [
-		"compound-engineering@git+https://github.com/EveryInc/compound-engineering-plugin.git",
 		"oh-my-opencode-slim",
 		"opencode-with-claude",
 	],
 	"agents": {
 		"general": {
 			"disabled": true,
+		},
+		"plan": {
+			"model": "anthropic/claude-opus-5-5",
 		},
 	},
 	"providers": {
@@ -64,17 +66,6 @@
 			// 		"X-Goog-Api-Key": "{file:~/.config/opencode/secrets/stitch_api_key}",
 			// 	},
 			// },
-			"gsd": {
-				"type": "local",
-				"command": [
-					"npx",
-					"-y",
-					"-p",
-					"@opengsd/gsd-core",
-					"gsd-mcp-server",
-					"--no-prompts",
-				],
-			},
 			// Disabled: re-enable by uncommenting (needs secrets/hass_token).
 			// "homeassistant": {
 			// 	"type": "local",
@@ -119,12 +110,6 @@
 		{ "action": "read", "resource": "*.env", "effect": "deny" },
 		{ "action": "read", "resource": "*.env.*", "effect": "deny" },
 		{ "action": "read", "resource": "*.env.example", "effect": "allow" },
-		{ "action": "read", "resource": "~/.config/opencode/gsd-core/*", "effect": "allow" },
 		{ "action": "external_directory", "resource": "/**/*", "effect": "allow" },
-		{
-			"action": "external_directory",
-			"resource": "~/.config/opencode/gsd-core/*",
-			"effect": "allow",
-		},
 	],
 }

@@ -14,7 +14,7 @@
 		"presets": {
 			"trinity": {
 				"claude": {
-					"model": ["anthropic/claude-opus-5-5"],
+					"model": ["claude-agent/opus"],
 					"variant": "high"
 				},
 				"openai": {
@@ -23,10 +23,10 @@
 				},
 				"opencode": {
 					"model": [
+						{ "id": "opencode-go/glm-5.3", "variant": "high" },
 						"opencode/iceman-free",
 						"opencode/big-pickle",
-						"opencode/beam-free",
-						{ "id": "opencode-go/glm-5.3", "variant": "high" }
+						"opencode/beam-free"
 					]
 				},
 				"kimi": {
@@ -41,6 +41,7 @@
 				},
 				"opencode": {
 					"model": [
+						"opencode-go/glm-5.3",
 						"opencode/iceman-free",
 						"opencode/big-pickle",
 						"opencode/beam-free"

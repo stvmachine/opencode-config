@@ -13,19 +13,15 @@ OpenCode v2 + OCX 3 config monorepo. The repo root is the OpenCode config
   cli.json / tui.json[c]    # CLI + TUI plugin config
   presets/                  # preset fragments (source for oh-my-opencode-slim.json)
     _shared.json            # shared: multiplexer, council, companion, fallback, default preset
-    claude-work.json        # Claude Max lineup
     trinity.json            # claude + openai + opencode-go lineup
-    trinity-gsd.json        # trinity + GSD agents
     okapi.json              # opencode + kimi + openai lineup
-    go.json                 # pure opencode-go lineup (deepseek-v4.1-flash + glm-5.3)
+    go.json                 # opencode-go lineup; oracle + designer on claude-fable-5-1
   scripts/build-presets.js  # merges presets/*.json into the configs
   skills/                   # vendored agent skills (antfu/skills)
   docs/
   ocx/                      # OCX 3 profiles (copied to ~/.config/ocx by build-presets.js)
     profiles/
-      claude-work/
       trinity/
-      trinity-gsd/
       okapi/
       go/
 ```
@@ -36,8 +32,8 @@ OpenCode v2 + OCX 3 config monorepo. The repo root is the OpenCode config
 - [ocx](https://ocx.kdco.dev) (OCX 3 preview): `bun add --global ocx@next`
 - oh-my-opencode-slim v3 (loaded as a plugin)
 - Bun (or Node >= 18) — for rebuilding the preset configs
-- Node >= 24 with npm — `npx` launches the GitHub, Firecrawl, codegraph, and
-  GSD MCP servers, and runs the GSD installer. With the dotfiles' nvm:
+- Node >= 24 with npm — `npx` launches the GitHub, Firecrawl and codegraph
+  MCP servers. With the dotfiles' nvm:
   `nvm install 24 && nvm alias default 24`
 
 ## Install
@@ -72,42 +68,10 @@ secrets/stitch_api_key
 OpenAI signs in with a ChatGPT subscription through `opencode auth login`, so
 it needs no key file.
 
-## GSD Core (optional)
-
-GSD config (the `gsd-*` agents, the `gsd` MCP server and the `gsd-core/*`
-permissions) lives only in the `trinity-gsd` profile. To install the GSD
-workflows and agents it uses:
-
-```bash
-npx -y @opengsd/gsd-core@latest --opencode --global
-```
-
-GSD installs into `~/.config/opencode/`: `agents/`, `commands/`, `gsd-core/`,
-`hooks/`, `plugins/`, `skills/gsd-*/`, a few files under `scripts/`, and its
-manifest/state files. All of these are gitignored, so nothing GSD installs is
-committed. It also writes `~/.gsd/defaults.json`.
-
-The installer also edits `opencode.jsonc`, adding a top-level `mcp.gsd` entry
-and a v1-style `permission` block. The `trinity-gsd` profile already carries the
-v2 equivalents (`mcp.servers.gsd` with `--no-prompts`, plus the `gsd-core/*`
-read and `external_directory` rules in `permissions`), so discard those edits:
-
-```bash
-git -C ~/.config/opencode checkout -- opencode.jsonc
-```
-
-That restores the whole file from the last commit, so commit any of your own
-`opencode.jsonc` changes before running the installer.
-
-To update, rerun the install command, then the same `git checkout`. To remove
-GSD, run it with `--uninstall`.
-
 ## Usage
 
 ```bash
-ocx oc -p claude-work
 ocx oc -p trinity
-ocx oc -p trinity-gsd
 ocx oc -p okapi
 ocx oc -p go
 ```

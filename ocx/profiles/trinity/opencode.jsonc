@@ -2,23 +2,20 @@
 	"$schema": "https://opencode.ai/config.json",
 	"plugins": [
 		"oh-my-opencode-slim",
-		"opencode-with-claude",
+		"opencode-snippets",
+		"@slkiser/opencode-quota",
 	],
 	"agents": {
 		"general": {
 			"disabled": true,
 		},
 		"plan": {
-			"model": "anthropic/claude-opus-5-5",
+			// Claude via the built-in claude-agent provider (claude CLI
+			// subscription login); no plugin or provider entry needed.
+			"model": "claude-agent/opus",
 		},
 	},
 	"providers": {
-		"anthropic": {
-			"settings": {
-				"baseURL": "http://127.0.0.1:3456",
-				"apiKey": "dummy",
-			},
-		},
 		"kimi-for-coding": {
 			"package": "@ai-sdk/openai-compatible",
 			"name": "Kimi For Coding",

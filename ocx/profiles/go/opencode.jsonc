@@ -2,6 +2,8 @@
 	"$schema": "https://opencode.ai/config.json",
 	"plugins": [
 		"oh-my-opencode-slim",
+		"opencode-snippets",
+		"@slkiser/opencode-quota",
 	],
 	"agents": {
 		"general": {
@@ -10,6 +12,9 @@
 	},
 	// opencode-go is a built-in provider: both lineup models
 	// (deepseek-v4.1-flash, glm-5.3) need no provider entry or key file.
+	// claude-agent is built-in too: it runs the claude CLI's own subscription
+	// login (claude auth login), so claude-agent/claude-fable-5-1 needs neither
+	// the opencode-with-claude plugin nor an anthropic provider entry.
 	"lsp": true,
 	"skills": ["~/.config/opencode/skills"],
 	"mcp": {

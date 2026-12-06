@@ -19,7 +19,7 @@
  * Requires: Node >= 18, zero dependencies.
  */
 
-const { readFileSync, writeFileSync, readdirSync, mkdirSync, lstatSync, unlinkSync, cpSync } = require("node:fs");
+const { readFileSync, writeFileSync, readdirSync, mkdirSync, lstatSync, unlinkSync, cpSync, existsSync } = require("node:fs");
 const { join } = require("node:path");
 const { homedir } = require("node:os");
 
@@ -35,7 +35,7 @@ const OCX_HOME = join(process.env.XDG_CONFIG_HOME || join(homedir(), ".config"),
 const SCHEMA = "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json";
 
 // Fixed merge order for deterministic output.
-const PRESET_ORDER = ["claude-work", "trinity", "trinity-gsd", "okapi", "go"];
+const PRESET_ORDER = ["trinity", "okapi", "go"];
 
 function readJson(path) {
 	return JSON.parse(readFileSync(path, "utf8"));
@@ -113,6 +113,16 @@ function syncProfiles() {
 		.map((d) => d.name);
 	for (const name of names) {
 		cpSync(join(OCX_PROFILES_DIR, name), join(target, name), { recursive: true, force: true });
+	}
+	// Propagate herdr's integration artifacts (gitignored, managed by
+	// `herdr integration install opencode`) from the repo root into every
+	// profile so the ./herdr-* plugin refs resolve inside profile config dirs.
+	const herdrArtifacts = ["herdr-opencode", "herdr-tui-session.js", join("plugins", "herdr-agent-state.js")];
+	for (const name of names) {
+		for (const rel of herdrArtifacts) {
+			const src = join(ROOT, rel);
+			if (existsSync(src)) cpSync(src, join(target, name, rel), { recursive: true, force: true });
+		}
 	}
 	console.log(`Synced ${names.length} profile(s) to ${target}`);
 }

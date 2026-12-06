@@ -23,6 +23,7 @@ mechanism where a `bin` wrapper script set `OH_MY_OPENCODE_SLIM_PRESET`.
 | `trinity`     | `trinity`     |
 | `okapi`       | `okapi`       |
 | `trinity-gsd` | `trinity-gsd` |
+| `go`          | `go`          |
 
 `trinity-gsd` is `trinity` plus the GSD agents (`gsd-*` in its preset), the
 `gsd` MCP server, and read access to `~/.config/opencode/gsd-core/`. The other

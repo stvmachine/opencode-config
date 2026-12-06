@@ -1,0 +1,65 @@
+{
+	"$schema": "https://opencode.ai/config.json",
+	"plugins": [
+		"oh-my-opencode-slim",
+	],
+	"agents": {
+		"general": {
+			"disabled": true,
+		},
+	},
+	// opencode-go is a built-in provider: both lineup models
+	// (deepseek-v4.1-flash, glm-5.3) need no provider entry or key file.
+	"lsp": true,
+	"skills": ["~/.config/opencode/skills"],
+	"mcp": {
+		"servers": {
+			"supabase": {
+				"type": "remote",
+				"url": "https://mcp.supabase.com/mcp",
+			},
+			"github": {
+				"type": "local",
+				"command": ["npx", "-y", "@modelcontextprotocol/server-github"],
+				"environment": {
+					"GITHUB_PERSONAL_ACCESS_TOKEN": "{file:~/.config/opencode/secrets/github_token}",
+				},
+			},
+			// Stdio bridge: Claude Design rejects opencode's built-in OAuth (no DCR/metadata).
+			// One-time sign-in (re-run if it expires): node ~/.config/opencode/scripts/claude-design-mcp.mjs login
+			"claude_design": {
+				"type": "local",
+				"command": ["node", "{env:HOME}/.config/opencode/scripts/claude-design-mcp.mjs"],
+			},
+			"firecrawl": {
+				"type": "local",
+				"command": ["npx", "-y", "firecrawl-mcp"],
+				"environment": {
+					"FIRECRAWL_API_KEY": "{file:~/.config/opencode/secrets/firecrawl_api_key}",
+				},
+			},
+			"codegraph": {
+				"type": "local",
+				"command": ["npx", "-y", "@colbymchenry/codegraph", "serve", "--mcp"],
+			},
+			// sooperset/mcp-atlassian, Confluence only (no JIRA_* vars). Drop READ_ONLY_MODE to allow writes.
+			"confluence": {
+				"type": "local",
+				"command": ["uvx", "mcp-atlassian"],
+				"environment": {
+					"CONFLUENCE_URL": "https://socialtraders.atlassian.net/wiki",
+					"CONFLUENCE_USERNAME": "esteban.campos@socialtraders.com.au",
+					"CONFLUENCE_API_TOKEN": "{file:~/.config/opencode/secrets/atlassian_key}",
+					"READ_ONLY_MODE": "true",
+				},
+			},
+		},
+	},
+	"permissions": [
+		{ "action": "read", "resource": "*", "effect": "allow" },
+		{ "action": "read", "resource": "*.env", "effect": "deny" },
+		{ "action": "read", "resource": "*.env.*", "effect": "deny" },
+		{ "action": "read", "resource": "*.env.example", "effect": "allow" },
+		{ "action": "external_directory", "resource": "/**/*", "effect": "allow" },
+	],
+}

@@ -17,6 +17,7 @@ OpenCode v2 + OCX 3 config monorepo. The repo root is the OpenCode config
     trinity.json            # claude + openai + opencode-go lineup
     trinity-gsd.json        # trinity + GSD agents
     okapi.json              # opencode + kimi + openai lineup
+    go.json                 # pure opencode-go lineup (deepseek-v4.1-flash + glm-5.3)
   scripts/build-presets.js  # merges presets/*.json into the configs
   skills/                   # vendored agent skills (antfu/skills)
   docs/
@@ -26,6 +27,7 @@ OpenCode v2 + OCX 3 config monorepo. The repo root is the OpenCode config
       trinity/
       trinity-gsd/
       okapi/
+      go/
 ```
 
 ## Requirements
@@ -107,6 +109,7 @@ ocx oc -p claude-work
 ocx oc -p trinity
 ocx oc -p trinity-gsd
 ocx oc -p okapi
+ocx oc -p go
 ```
 
 Each profile is a self-contained native config dir under `ocx/profiles/`; its

@@ -114,12 +114,18 @@ function syncProfiles() {
 	for (const name of names) {
 		cpSync(join(OCX_PROFILES_DIR, name), join(target, name), { recursive: true, force: true });
 	}
-	// Propagate herdr's integration artifacts (gitignored, managed by
-	// `herdr integration install opencode`) from the repo root into every
-	// profile so the ./herdr-* plugin refs resolve inside profile config dirs.
-	const herdrArtifacts = ["herdr-opencode", "herdr-tui-session.js", join("plugins", "herdr-agent-state.js")];
+	// Propagate installer-managed plugin artifacts (gitignored; created by
+	// `herdr integration install opencode` and `rtk init -g --opencode`)
+	// from the repo root into every profile so the ./herdr-* plugin refs and
+	// the plugins/ dir load inside profile config dirs.
+	const managedArtifacts = [
+		"herdr-opencode",
+		"herdr-tui-session.js",
+		join("plugins", "herdr-agent-state.js"),
+		join("plugins", "rtk.ts"),
+	];
 	for (const name of names) {
-		for (const rel of herdrArtifacts) {
+		for (const rel of managedArtifacts) {
 			const src = join(ROOT, rel);
 			if (existsSync(src)) cpSync(src, join(target, name, rel), { recursive: true, force: true });
 		}

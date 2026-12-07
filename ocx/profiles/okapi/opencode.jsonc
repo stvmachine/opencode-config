@@ -11,6 +11,16 @@
 		},
 	},
 	"providers": {
+		// caveman: wrapped providers route through its local proxy (port 8787).
+		"openai": {
+			"settings": { "baseURL": "http://127.0.0.1:8787/w/opencode/openai/v1" },
+		},
+		"anthropic": {
+			"settings": { "baseURL": "http://127.0.0.1:8787/w/opencode/anthropic/v1" },
+		},
+		"opencode-go": {
+			"settings": { "baseURL": "http://127.0.0.1:8787/w/opencode/compat/opencode-go/v1" },
+		},
 		"kimi-for-coding": {
 			"package": "@ai-sdk/openai-compatible",
 			"name": "Kimi For Coding",
@@ -39,6 +49,11 @@
 	"skills": ["~/.config/opencode/skills"],
 	"mcp": {
 		"servers": {
+			// caveman: compressed web pages + /caveman commands (caveman setup).
+			"caveman": {
+				"type": "local",
+				"command": ["/Users/e.campos/.caveman/bin/caveman-mcp"],
+			},
 			"supabase": {
 				"type": "remote",
 				"url": "https://mcp.supabase.com/mcp",

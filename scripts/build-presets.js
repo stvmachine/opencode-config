@@ -115,14 +115,15 @@ function syncProfiles() {
 		cpSync(join(OCX_PROFILES_DIR, name), join(target, name), { recursive: true, force: true });
 	}
 	// Propagate installer-managed plugin artifacts (gitignored; created by
-	// `herdr integration install opencode` and `rtk init -g --opencode`)
-	// from the repo root into every profile so the ./herdr-* plugin refs and
-	// the plugins/ dir load inside profile config dirs.
+	// `herdr integration install opencode`, `rtk init -g --opencode`, and
+	// `caveman enable opencode`) from the repo root into every profile so
+	// the ./herdr-* plugin refs and the plugins/ dir load inside profiles.
 	const managedArtifacts = [
 		"herdr-opencode",
 		"herdr-tui-session.js",
 		join("plugins", "herdr-agent-state.js"),
 		join("plugins", "rtk.ts"),
+		join("plugins", "caveman-native.js"),
 	];
 	for (const name of names) {
 		for (const rel of managedArtifacts) {

@@ -15,10 +15,28 @@
 	// claude-agent is built-in too: it runs the claude CLI's own subscription
 	// login (claude auth login), so claude-agent/claude-fable-5-1 needs neither
 	// the opencode-with-claude plugin nor an anthropic provider entry.
+	// caveman: wrapped providers route through its local proxy (port 8787).
+	// claude-agent stays direct — Claude Code makes its own API calls.
+	"providers": {
+		"openai": {
+			"settings": { "baseURL": "http://127.0.0.1:8787/w/opencode/openai/v1" },
+		},
+		"anthropic": {
+			"settings": { "baseURL": "http://127.0.0.1:8787/w/opencode/anthropic/v1" },
+		},
+		"opencode-go": {
+			"settings": { "baseURL": "http://127.0.0.1:8787/w/opencode/compat/opencode-go/v1" },
+		},
+	},
 	"lsp": true,
 	"skills": ["~/.config/opencode/skills"],
 	"mcp": {
 		"servers": {
+			// caveman: compressed web pages + /caveman commands (caveman setup).
+			"caveman": {
+				"type": "local",
+				"command": ["/Users/e.campos/.caveman/bin/caveman-mcp"],
+			},
 			"supabase": {
 				"type": "remote",
 				"url": "https://mcp.supabase.com/mcp",
